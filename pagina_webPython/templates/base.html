@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Hola, soy Katherine{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&Lora:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="header">
+        <div class="fusion-logo">
+           <img src="{{ url_for('static', filename='img/LOGO.png') }}" alt="Logo" class="logo">
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="{{ url_for('index') }}"> Inicio</a></li>
+                <li><a href="{{ url_for('mision') }}"> Misión</a></li>
+                <li><a href="{{ url_for('vision') }}"> Visión</a></li>
+                <li><a href="{{ url_for('listado_sedes') }}"> Sedes</a></li>
+                <li><a href="{{ url_for('ciudades') }}"> Ciudades</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <main class="container mt-4">
+        {% block content %}{% endblock %}
+    </main>
+
+    <div class="espaciofooter"></div>
+    <footer>
+        <p> Derechos reservados &copy; 2025</p>
+         <p><a href="https://universitariadecolombia.edu.co/"> Institución Universitaria de Colombia</a></p>
+        <p> Ingeniería de sistemas</p>
+        <p> Katherine Betancur Pabón</p>
+    </footer>
+                      
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

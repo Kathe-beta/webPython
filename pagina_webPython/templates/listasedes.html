@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %} Listado de Sedes{% endblock %}
+
+{% block content %}
+<div class="card shadow-lg p-4 mt-4 futuristic-card">
+    <h2 class="text-center mb-4 text-gradient"> Listado de Sedes</h2>
+
+    <!-- Mostrar mensaje de error si existe -->
+    {% if error %}
+    <div class="alert alert-danger text-center">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <div class="text-center mb-4">
+        <a href="{{ url_for('sedes') }}" class="btn futuristic-btn futuristic-btn-add">
+             Agregar Sede
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table futuristic-table align-middle shadow-sm">
+            <thead>
+                <tr>
+                    <th> ID Sede</th>
+                    <th> Nombre</th>
+                    <th> Dirección</th>
+                    <th> Ciudad</th>
+                    <th> Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sede in sedes %}
+                <tr>
+                    <td class="fw-bold text-center">{{ sede.IdSede }}</td>
+                    <td>{{ sede.nombresede }}</td>
+                    <td>{{ sede.direccion }}</td>
+                    <td>{{ sede.nombreciudad }}</td>
+                    <td class="text-center">
+                        <a href="{{ url_for('editar_sede', id=sede.IdSede) }}" 
+                           class="btn futuristic-btn futuristic-btn-edit">
+                             Editar
+                        </a>
+                        <form action="{{ url_for('eliminar_sede', id=sede.IdSede) }}" 
+                              method="post" style="display:inline;" 
+                              onsubmit="return confirm(' ¿Seguro que quieres eliminar la sede {{ sede.nombresede }}?');">
+                            <button type="submit" class="btn futuristic-btn futuristic-btn-delete">
+                                 Eliminar
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-4">
+                         No hay sedes registradas
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

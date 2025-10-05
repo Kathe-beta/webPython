@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %} Gestión de Ciudades{% endblock %}
+
+{% block content %}
+<div class="card shadow-lg p-4">
+    <h2 class="text-center mb-4"> Gestión de Ciudades</h2>
+    {% if error %}
+    <div class="alert alert-danger text-center">
+        {{ error }}
+    </div>
+    {% endif %}
+    <form method="POST" class="mb-4">
+        <div class="mb-3">
+            <label class="form-label"> Nombre de la ciudad:</label>
+            <input type="text" name="nombreciudad" class="form-control" placeholder="Ej: Bogotá" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label"> Departamento:</label>
+            <input type="text" name="departamento" class="form-control" placeholder="Ej: Cundinamarca" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label"> País:</label>
+            <input type="text" name="pais" class="form-control" placeholder="Ej: Colombia" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100"> Agregar Ciudad</button>
+    </form>
+
+    <table class="table table-striped table-hover align-middle">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th> Ciudad</th>
+                <th> Departamento</th>
+                <th> País</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ciudad in ciudades %}
+            <tr>
+                <td>{{ ciudad.IdCiudad }}</td>
+                <td>{{ ciudad.nombreciudad }}</td>
+                <td>{{ ciudad.departamento }}</td>
+                <td>{{ ciudad.pais }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

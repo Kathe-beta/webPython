@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}➕ Agregar / Editar Sede{% endblock %}
+
+{% block content %}
+<div class="card shadow-lg p-4">
+    <h2 class="text-center mb-4"> {% if sede %}Editar Sede{% else %}Agregar Nueva Sede{% endif %}</h2>
+
+    <!-- Mostrar mensaje de error si existe -->
+    {% if error %}
+    <div class="alert alert-danger text-center">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <form method="POST">
+        <!-- Nombre de sede -->
+        <div class="mb-3">
+            <label class="form-label"> Nombre de sede:</label>
+            <input type="text" name="nombresede" class="form-control"
+                   value="{{ sede.nombresede if sede else '' }}" placeholder="Ej: Sede Norte" required>
+        </div>
+
+        <!-- Dirección -->
+        <div class="mb-3">
+            <label class="form-label"> Dirección:</label>
+            <input type="text" name="direccion" class="form-control"
+                   value="{{ sede.direccion if sede else '' }}" placeholder="Ej: Calle 123 #45-67" required>
+        </div>
+
+        <!-- Ciudad -->
+        <div class="mb-3">
+            <label class="form-label"> Ciudad:</label>
+            <select name="IdCiudad" class="form-select" required>
+                <option value="" disabled {% if not sede %}selected{% endif %}>Seleccione una ciudad</option>
+                {% for ciudad in ciudades %}
+                    <option value="{{ ciudad.IdCiudad }}" 
+                            {% if sede and sede.IdCiudad == ciudad.IdCiudad %}selected{% endif %}>
+                        {{ ciudad.nombreciudad }} ({{ ciudad.departamento }}, {{ ciudad.pais }})
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Botón -->
+        <button type="submit" class="btn btn-success w-100">
+             {% if sede %}Actualizar Sede{% else %}Guardar Sede{% endif %}
+        </button>
+    </form>
+</div>
+{% endblock %}
